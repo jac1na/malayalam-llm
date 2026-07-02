@@ -1,0 +1,108 @@
+
+{% extends 'userhome.html' %}
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+{% load static %}
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+        .profile-card {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .profile-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .card-title {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+
+    <div class="page-header" style="background: linear-gradient(rgba(13, 110, 253, 0.88), rgba(13, 110, 253, 0.78)),
+            url({% static 'images/sq.jpg' %}) center/cover no-repeat;
+            color: white; padding: 120px 0 80px; text-align: center; margin-bottom: 50px;">
+  <div class="container">
+    <h1 style="font-weight: 700; font-size: 3.5rem; text-shadow: 0 3px 15px rgba(0,0,0,0.4);">My Profile</h1>
+    <p style="font-size: 1.3rem; opacity: 0.95;">Personal Details</p>
+  </div>
+</div>
+<div class="profile-card mt-5">
+    <!-- user Photo -->
+    <img src="{{ user.photo }}" class="profile-img" alt="user Photo">
+
+    <div class="p-4">
+        <!-- user Name -->
+        <h2 class="card-title text-center mb-3">{{ user.name }}</h2>
+
+        <!-- Description -->
+        <p class="text-muted text-center">{{ user.gender }}</p>
+
+        <hr>
+
+        <!-- Details -->
+          <div class="row mb-2">
+            <div class="col-5 info-label">Date Of Birth:</div>
+            <div class="col-7">{{ user.dob }}</div>
+        </div>
+        <div class="row mb-2">
+            <div class="col-5 info-label">Email:</div>
+            <div class="col-7">{{ user.email }}</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-5 info-label">Phone:</div>
+            <div class="col-7">{{ user.phone }}</div>
+        </div>
+
+
+
+        <div class="row mb-2">
+            <div class="col-5 info-label">Place:</div>
+            <div class="col-7">{{ user.place }}</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-5 info-label">District:</div>
+            <div class="col-7">{{ user.district }}</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-5 info-label">State:</div>
+            <div class="col-7">{{ user.state }}</div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-5 info-label">PIN:</div>
+            <div class="col-7">{{ user.pin }}</div>
+        </div>
+
+        <div class="text-center">
+            <a href="/myapp/edit_profile_get/{{ user.id }}" class="btn btn-primary px-4">Edit Profile</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

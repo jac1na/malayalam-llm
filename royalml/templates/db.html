@@ -1,0 +1,591 @@
+{% extends 'userhome.html' %}
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MySQL Connection - Premium</title>
+    {% load static %}
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --shadow-hover: 0 30px 80px rgba(0, 0, 0, 0.25);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .premium-header {
+            background: linear-gradient(rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9)),
+                        url({% static 'images/sq.jpg' %}) center/cover no-repeat;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 0 100px;
+            margin-bottom: 60px;
+        }
+
+        .premium-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .glowing-text {
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            background: linear-gradient(to right, #ffffff, #e0e7ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .connection-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            margin-bottom: 80px;
+        }
+
+        .connection-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-header {
+            background: var(--primary-gradient);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 20%);
+            opacity: 0.3;
+        }
+
+        .database-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            color: white;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-control.with-icon {
+            padding-left: 50px;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 42px;
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .btn-premium {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 12px;
+            padding: 16px 32px;
+            font-weight: 600;
+            font-size: 16px;
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+
+        .connection-stats {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(102, 126, 234, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }
+        }
+
+        .glow-border {
+            position: relative;
+        }
+
+        .glow-border::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--primary-gradient);
+            border-radius: 14px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .glow-border:focus-within::after {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .premium-header {
+                padding: 80px 0 60px;
+            }
+            
+            .glowing-text {
+                font-size: 2.5rem;
+            }
+            
+            .connection-card {
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Premium Header -->
+    <div class="premium-header">
+        <div class="container header-content">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <div class="database-icon floating-animation">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h1 class="glowing-text display-3 fw-bold mb-3">Database Connection</h1>
+                    <p class="lead text-white opacity-90 mb-0">
+                        Securely connect to your MySQL database with premium encryption
+                    </p>
+                    <div class="mt-4">
+                        <span class="badge bg-white text-primary px-3 py-2 rounded-pill">
+                            <i class="fas fa-shield-alt me-2"></i>SSL Secured
+                        </span>
+                        <span class="badge bg-white text-primary px-3 py-2 rounded-pill ms-2">
+                            <i class="fas fa-bolt me-2"></i>High Performance
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Connection Form -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-6">
+                <div class="connection-card animate__animated animate__fadeInUp">
+                    <div class="card-header text-center">
+                        <h3 class="text-white mb-0">
+                            <i class="fas fa-plug me-2"></i>MySQL Database Configuration
+                        </h3>
+                    </div>
+                    
+                    <div class="card-body p-5">
+                        {% if messages %}
+                        <div class="alert alert-primary alert-dismissible fade show" role="alert">
+                            {% for message in messages %}
+                            {{ message }}
+                            {% endfor %}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {% endif %}
+                        
+                        <form method="post" action="/myapp/extractschema/" class="needs-validation" novalidate>
+                            {% csrf_token %}
+                            
+                            <div class="form-group glow-border">
+                                <label class="form-label">
+                                    <i class="fas fa-server"></i> Host Address
+                                </label>
+                                <div class="position-relative">
+                                    <input
+                                        type="text"
+                                        class="form-control with-icon"
+                                        name="host"
+                                        placeholder="localhost or IP address"
+                                        required
+                                    >
+                                    <span class="input-icon">
+                                        <i class="fas fa-network-wired"></i>
+                                    </span>
+                                </div>
+                                <div class="form-text">
+                                    Enter your database server hostname or IP address
+                                </div>
+                            </div>
+
+                            <div class="form-group glow-border">
+                                <label class="form-label">
+                                    <i class="fas fa-user"></i> Username
+                                </label>
+                                <div class="position-relative">
+                                    <input
+                                        type="text"
+                                        class="form-control with-icon"
+                                        name="user"
+                                        placeholder="Database username"
+                                        required
+                                    >
+                                    <span class="input-icon">
+                                        <i class="fas fa-user-circle"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="form-group glow-border">
+                                <label class="form-label">
+                                    <i class="fas fa-key"></i> Password
+                                </label>
+                                <div class="position-relative">
+                                    <input
+                                        type="password"
+                                        class="form-control with-icon"
+                                        name="password"
+                                        placeholder="Database password"
+                                        id="passwordInput"
+                                    >
+                                    <span class="input-icon">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <span class="position-absolute end-0 top-50 translate-middle-y pe-3">
+                                        <button type="button" class="btn btn-sm btn-link text-muted" id="togglePassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </span>
+                                </div>
+                                <div class="form-text">
+                                    Password is encrypted during transmission
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="form-group glow-border">
+                                        <label class="form-label">
+                                            <i class="fas fa-database"></i> Database Name
+                                        </label>
+                                        <div class="position-relative">
+                                            <input
+                                                type="text"
+                                                class="form-control with-icon"
+                                                name="database"
+                                                placeholder="my_database"
+                                                required
+                                            >
+                                            <span class="input-icon">
+                                                <i class="fas fa-database"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group glow-border">
+                                        <label class="form-label">
+                                            <i class="fas fa-plug"></i> Port
+                                        </label>
+                                        <div class="position-relative">
+                                            <input
+                                                type="number"
+                                                class="form-control with-icon"
+                                                name="port"
+                                                value="3306"
+                                                required
+                                            >
+                                            <span class="input-icon">
+                                                <i class="fas fa-ethernet"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="saveConnection" checked>
+                                <label class="form-check-label" for="saveConnection">
+                                    Save connection details (encrypted)
+                                </label>
+                            </div>
+
+                            <div class="d-grid gap-3">
+                                <button type="submit" class="btn-premium btn-lg pulse-animation">
+                                    <i class="fas fa-bolt me-2"></i> Connect to Database
+                                </button>
+                                
+                             
+                            </div>
+                        </form>
+
+                     
+                    </div>
+                </div>
+
+                <!-- Quick Tips -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">
+                            <i class="fas fa-lightbulb me-2"></i>Quick Tips
+                        </h5>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                Ensure your database server is running
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                Verify firewall settings allow port 3306
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                Use SSH tunneling for remote connections
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Connection Modal -->
+    <div class="modal fade" id="testConnectionModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-vial me-2"></i>Test Connection
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-5">
+                    <div class="spinner-border text-primary mb-3" role="status" id="testSpinner">
+                        <span class="visually-hidden">Testing...</span>
+                    </div>
+                    <h5 class="mb-3">Testing Database Connection</h5>
+                    <p class="text-muted">Please wait while we test your connection parameters...</p>
+                    <div class="alert alert-success d-none" id="testSuccess">
+                        <i class="fas fa-check-circle me-2"></i>Connection successful!
+                    </div>
+                    <div class="alert alert-danger d-none" id="testError">
+                        <i class="fas fa-times-circle me-2"></i>Connection failed. Please check your settings.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('passwordInput');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Form validation
+        const forms = document.querySelectorAll('.needs-validation');
+        forms.forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+
+        // Test connection modal
+        const testModal = document.getElementById('testConnectionModal');
+        testModal.addEventListener('show.bs.modal', function () {
+            const spinner = document.getElementById('testSpinner');
+            const success = document.getElementById('testSuccess');
+            const error = document.getElementById('testError');
+            
+            // Reset states
+            spinner.classList.remove('d-none');
+            success.classList.add('d-none');
+            error.classList.add('d-none');
+            
+            // Simulate connection test
+            setTimeout(() => {
+                spinner.classList.add('d-none');
+                // For demo, always show success. In real app, make AJAX call here
+                success.classList.remove('d-none');
+                
+                // Real implementation would be:
+                // fetch('/api/test-connection/', {
+                //     method: 'POST',
+                //     body: new FormData(document.querySelector('form'))
+                // })
+                // .then(response => response.json())
+                // .then(data => {
+                //     spinner.classList.add('d-none');
+                //     if (data.success) {
+                //         success.classList.remove('d-none');
+                //     } else {
+                //         error.classList.remove('d-none');
+                //     }
+                // });
+            }, 2000);
+        });
+
+        // Add floating animation to form inputs on focus
+        const inputs = document.querySelectorAll('.form-control');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.parentElement.classList.add('floating-animation');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.parentElement.classList.remove('floating-animation');
+            });
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

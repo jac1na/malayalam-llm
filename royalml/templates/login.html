@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UG Admission | Admin Login</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .login-card {
+      width: 90%;
+      max-width: 1100px;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: row;
+    }
+    .left-panel {
+      flex: 1;
+      background: linear-gradient(135deg, #0d47a1, #1976d2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      color: #fff;
+      text-align: center;
+    }
+    .left-panel h3 {
+      font-weight: 800;
+      font-size: 36px;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .left-panel p {
+      font-size: 18px;
+      opacity: 0.95;
+      margin-bottom: 40px;
+      max-width: 80%;
+    }
+    .illustration {
+      width: 90%;
+      max-width: 420px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      animation: float 7s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+    .right-panel {
+      flex: 1;
+      padding: 80px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #fff;
+    }
+    .right-panel h2 {
+      font-weight: 700;
+      font-size: 32px;
+      color: #0d47a1;
+      margin-bottom: 10px;
+    }
+    .right-panel p.subtitle {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 50px;
+    }
+    .input-group {
+      position: relative;
+      margin-bottom: 30px;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 16px 20px 16px 55px;
+      border-radius: 50px;
+      border: 1px solid #cfd8dc;
+      font-size: 16px;
+      background: #f8fbff;
+      transition: all 0.4s ease;
+    }
+    .input-group input:focus {
+      border-color: #1976d2;
+      box-shadow: 0 0 0 5px rgba(25, 118, 210, 0.2);
+      outline: none;
+    }
+    .input-group i {
+      position: absolute;
+      left: 20px;
+      top: 17px;
+      color: #1976d2;
+      font-size: 20px;
+    }
+    .forgot {
+      text-align: right;
+      margin-bottom: 30px;
+    }
+    .forgot a {
+      color: #0d47a1;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .forgot a:hover {
+      text-decoration: underline;
+    }
+    .btn-login {
+      width: 100%;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #0d47a1, #1976d2);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 25px rgba(13, 71, 161, 0.3);
+    }
+    .btn-login:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(13, 71, 161, 0.4);
+    }
+    @media (max-width: 768px) {
+      .login-card {
+        flex-direction: column;
+        width: 95%;
+      }
+      .left-panel {
+        padding: 50px 30px;
+      }
+      .illustration {
+        width: 75%;
+      }
+      .right-panel {
+        padding: 60px 40px;
+      }
+      .left-panel h3 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <!-- Left Panel - Illustration -->
+    <div class="left-panel">
+      <h3>QueryML</h3>
+      <p>Secure Login</p>
+      <img class="illustration" src="https://www.shutterstock.com/image-vector/fill-application-form-online-isolated-600nw-2425474209.jpg" alt="Online Admission Application Illustration">
+    </div>
+
+    <!-- Right Panel - Form -->
+    <div class="right-panel">
+      <h2>Welcome Back, User!</h2>
+      <p class="subtitle">Log in to oversee applications, reviews, and undergraduate admissions efficiently.</p>
+      <form method="post" action="/myapp/login_post/">
+        {% csrf_token %}
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" name="username" placeholder="Username" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" name="password" placeholder="Password" required>
+        </div>
+        <div class="forgot">
+          <a href="/myapp/and_forget_password/">Forgot Password?</a>
+        </div>
+          <div class="forgot text-center">
+          <a href="/myapp/signup_get/">Signup here</a>
+        </div>
+        <button type="submit" class="btn-login">Secure Login</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+
+{% extends 'userhome.html' %}
+{% block body %}
+{% load static %}
+<!-- Hero Header -->
+<div class="page-header" style="background: linear-gradient(rgba(13, 110, 253, 0.88), rgba(13, 110, 253, 0.78)),
+            url({% static 'images/sq.jpg' %}) center/cover no-repeat;
+            color: white; padding: 120px 0 80px; text-align: center; margin-bottom: 50px;">
+  <div class="container">
+    <h1 style="font-weight: 700; font-size: 3.5rem; text-shadow: 0 3px 15px rgba(0,0,0,0.4);">Edit Profile</h1>
+    <p style="font-size: 1.3rem; opacity: 0.95;">Update information for {{ d.name }}</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-9">
+      <div class="form-container bg-white shadow-lg rounded-4 p-5">
+
+        <h2 class="text-center mb-5 text-primary"><i class="fas fa-edit me-3"></i>Edit Profile</h2>
+
+        <div class="text-center mb-4">
+          <img src="{{ d.photo }}" alt="Current College Photo" class="rounded shadow" style="width: 180px; height: 140px; object-fit: cover;">
+          <p class="text-muted mt-2"><small>Current Photo (Upload new to replace)</small></p>
+        </div>
+
+        <form method="post" action="/myapp/edit_profile_post/" enctype="multipart/form-data">
+          {% csrf_token %}
+          <input type="hidden" name="id" value="{{ d.id }}">
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-lg" value="{{ d.name }}" name="name" required>
+            </div>
+
+              <div class="col-md-6">
+              <label for="since" class="form-label">Date Of Birth <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" name="dob"  max="2008-12-31"
+                    min="1900-01-01" value="{{ d.dob | date:'Y-m-d' }}" required>
+            </div>
+          </div>
+
+          <div class="row mb-4">
+                  <div class="col-md-6">
+              <label class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+              <input type="email" class="form-control form-control-lg" value="{{ d.email }}" name="email" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
+              <input type="tel" pattern="[0-9]{10}" class="form-control form-control-lg" value="{{ d.phone }}" name="phone" placeholder="10 digits" required>
+            </div>
+
+          </div>
+
+              <div class="mb-4">
+                  <label class="form-label fw-semibold">Gender <span class="text-danger">*</span></label>
+                  <select name="gender" class="form-select form-select-lg" required>
+                    <option value="" disabled selected>Select gender</option>
+                    <option value="Male" {% if d.gender == 'Male' %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if d.gender == 'Female' %}selected{% endif %}>Female</option>
+                    <option value="Others" {% if d.gender == 'Others' %}selected{% endif %}>Others</option>
+                  </select>
+                </div>
+
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Place / Locality <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-lg" value="{{ d.place }}" name="place" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">District <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-lg" value="{{ d.district }}" name="district" required>
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">State<span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-lg" value="{{ d.state }}" name="state" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Pincode <span class="text-danger">*</span></label>
+              <input type="text" pattern="[0-9]{6}" class="form-control form-control-lg" value="{{ d.pin }}" name="pincode" placeholder="6 digits" required>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <label class="form-label fw-semibold">Change College Photo (Optional)</label>
+            <input type="file" class="form-control form-control-lg" name="photo" accept="image/*">
+              <img src="{{ d.photo }}" height="100" width="100">
+            <small class="text-muted">Leave blank to keep current photo. Preferred: High-quality campus image (JPG, PNG)</small>
+          </div>
+
+          <div class="text-center">
+            <button type="submit" class="btn btn-primary btn-lg px-5 py-3" style="border-radius: 50px; font-weight: 600; box-shadow: 0 8px 25px rgba(13,110,253,0.3);">
+              <i class="fas fa-save me-2"></i> Update
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .form-container {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13,110,253,0.15);
+  }
+
+  textarea.form-control {
+    min-height: 140px;
+    resize: vertical;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(13,110,253,0.4);
+  }
+
+  @media (max-width: 768px) {
+    .page-header h1 { font-size: 2.5rem; }
+    .form-container { padding: 30px 20px; }
+  }
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+{% endblock %}
