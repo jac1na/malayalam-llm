@@ -1,0 +1,8 @@
+# Ignore unnecessary files
+royalml/myapp/f.py
+royalml/myapp/fans.py
+royalml/myapp/dataset.py
+royalml/myapp/run_train.py
+royalml/myapp/qa_dataset.json
+royalml/myapp/README.md
+royalml/myapp/sample_data.json
