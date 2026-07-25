@@ -39,7 +39,7 @@ royalml/myapp/qa_dataset.json
 royalml/myapp/sample_data.json
 royalml/myapp/README.md
 royalml/myapp/static/log/
-royalml/kill/
+
 royalml/myapp/static
 royalml/myapp/mllm
 royalml/myapp/tests.py
