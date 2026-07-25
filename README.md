@@ -196,10 +196,9 @@ Bot: കേരളത്തിന്റെ തലസ്ഥാനം തിരു�
 
 ### Demo Video
 
-<video controls width="640">
-  <source src="royalml/media/Malayalam_llm_working.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+The demo video is included in the repository and can be played from the file preview at:
+
+`royalml/media/Malayalam_llm_working.mp4`
 
 ## Future Improvements
 
