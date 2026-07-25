@@ -1,8 +1,39 @@
 # Ignore unnecessary files
+
+
+
+
+# IDE
+royalml/.idea/
+royalml/.vscode/
+
+# Python
+royalml/**/__pycache__/
+*.pyc
+
+# Virtual environment
+royalml/myenv/
+
+# Django
+royalml/db.sqlite3
+
+# Model files
+royalml/kill/*.pt
+royalml/kill/tokenizer.json
+royalml/*.model
+royalml/*.vocab
+royalml/*.npy
+royalml/*.faiss
+
+# Training folders
+royalml/checkpoints/
+royalml/myapp/checkpoints/
+
+# Files you don't want
 royalml/myapp/f.py
 royalml/myapp/fans.py
 royalml/myapp/dataset.py
 royalml/myapp/run_train.py
 royalml/myapp/qa_dataset.json
-royalml/myapp/README.md
 royalml/myapp/sample_data.json
+royalml/myapp/README.md
