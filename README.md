@@ -8,7 +8,7 @@
 
 ## Project Overview
 
-This final-year B.Tech AI & Data Science project presents a lightweight Malayalam question answering system implemented as a Django web application. The solution blends a custom Transformer-based decoder model with a retrieval mechanism to answer Malayalam queries through a conversational chat interface.
+This  project presents a lightweight Malayalam question answering system implemented as a Django web application. The solution blends a custom Transformer-based decoder model with a retrieval mechanism to answer Malayalam queries through a conversational chat interface.
 
 The project is designed for low-resource Malayalam language processing, emphasizing custom tokenizer support, a local deployment-ready web UI, and a practical demonstration of retrieval-augmented generation.
 
@@ -228,4 +228,4 @@ B.Tech in Artificial Intelligence and Data Science
 
 ---
 
-*This README is designed for recruiters and technical reviewers to understand the model, Django integration, training workflow, and project scope clearly.*
+*This README is designed for technical reviewers to understand the model, Django integration, training workflow, and project scope clearly.*
