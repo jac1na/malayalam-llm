@@ -19,7 +19,7 @@ royalml/db.sqlite3
 
 # Model files
 royalml/kill/*.pt
-royalml/kill/tokenizer.json
+
 royalml/*.model
 royalml/*.vocab
 royalml/*.npy
