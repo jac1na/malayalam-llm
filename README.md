@@ -28,7 +28,7 @@ The application is divided into three main layers:
 
 1. **Data and Tokenizer**
    - Custom Malayalam tokenizer built using SentencePiece
-   - Training dataset stored in `royalml/ml_llm_implementation/dataset.txt` and JSON samples
+   - Training dataset stored in `royalml/myapp/sample_data.json` and JSON samples
 
 2. **Model**
    - Transformer decoder model implemented from scratch in PyTorch
@@ -68,21 +68,11 @@ royalml/
 │   ├── model.py
 │   ├── tokenizer.py
 │   ├── train.py
-│   ├── run_train.py
 │   ├── urls.py
 │   ├── views.py
 │   ├── requirements.txt
 │   ├── templates/
 │   └── static/
-├── ml_llm_implementation/
-│   ├── tokenizer_train.py
-│   ├── train.py
-│   ├── predict.py
-│   ├── tokenizer_load.py
-│   ├── model.py
-│   ├── ml.model
-│   ├── ml.vocab
-│   └── dataset.txt
 ├── kill/
 │   ├── tokenizer.json
 │   ├── best_model.pt
@@ -157,8 +147,8 @@ Train the tokenizer and model before attempting inference. Example commands:
 
 ```bash
 cd "royalml"
-python ml_llm_implementation\tokenizer_train.py
-python ml_llm_implementation\train.py --data ml_llm_implementation\dataset.txt --output_dir kill
+
+python train.py --data sample_data.json --output_dir kill
 ```
 
 After training, confirm the generated artifacts are placed in `royalml/kill/`:
